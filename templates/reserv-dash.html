@@ -1,0 +1,73 @@
+{% extends 'dashboard.html' %}
+{% block content_main %}
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">System Rezerwacji Wizyt</h1>
+</div>
+
+<!-- Content Row -->
+<div class="row">
+
+    <!-- fromularz -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Formularz wizyty</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">Prosty formularz do uzupełnienia<br>
+                        <input class="form-control" id="name" type = "text" placeholder="Imię i Nazwisko Pacjenta">
+                            <br>
+                            <select class="custom-select" id="specjalista">
+                                {% for specjalista in lista_specjalistow %}
+                                    <option>{{ specjalista }}</option>
+                                {% endfor %}
+                            </select>
+                            <br>
+                            <br>
+                            <input class="form-control" id="date" type = "text" placeholder="dd.mm.yy" >
+                            <br>
+                            <input class="form-control" id="time" type = "number" placeholder="Godzina wizyty">
+                            <br>
+                            <button class="btn btn-outline-success btn-sm" id="btn" type="button" onclick="pushbtn()">Zarezerwuj</button>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+ <script> function pushbtn() {
+     let name = $('#name').val();
+            let date = $('#date').val();
+            let time = $('#time').val();
+            let specialist = $('#specjalista').val();
+            $.ajax({
+                url: '/dashboard/reserv-dash/',
+                type: 'POST',
+                data: {
+                    'csrfmiddlewaretoken': '{{ csrf_token }}',
+                    'back_name': name,
+                    'back_date': date,
+                    'back_time': time,
+                    'back_specialist': specialist,
+                      },
+                success: function (response) {
+                    console.log(response.status);
+                    if (response.status === 'ok'){
+                        alert('Wizyta została zarezerwowana c:');
+                    }
+                    else {
+                        alert('Wizyta nie została zarezerwowana :c');
+                    }
+                },
+
+            })
+ }
+ </script>
+{% endblock %}

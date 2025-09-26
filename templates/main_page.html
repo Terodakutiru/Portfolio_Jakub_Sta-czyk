@@ -1,0 +1,45 @@
+{% extends "index.html"  %}
+{% block content_main  %}
+        <!-- About section-->
+        <section id="about">
+            <div class="container px-4">
+                <div class="row gx-4 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2>O nas</h2>
+                        <p class="lead">Studencki projekt, który ułatwia tysiącom pacjentów w Polsce dotrzeć do specjalistów. Oferujemy:</p>
+                        <ul>
+                            <li>Łatwy w obsłudze system umawiania wizyt</li>
+                            <li>Dostęp do psychologów z 5 największych miast w Polsce</li>
+                            <li>Pomoc konsultantów od 9 do 17</li>
+                            <li>System przypomnień o nadchodzących wizytach</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Services section-->
+        <section class="bg-light" id="services">
+            <div class="container px-4">
+                <div class="row gx-4 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 style="font-size: 60px">Lista miast</h2>
+                        <br>
+                        <ul class="list-group">
+                            {% for city in html_list_city %}
+                                <li class="list-inline-item" style="font-size: 50px">{{ city.name }}</li>
+                                    <ul class="list-group">
+                                        {% for clinic in city.get_active_clinic %}
+                                            <li class="list-group-item bg-primary text-light" style="font-weight: bold">
+                                                {{ clinic.name }} <a class="btn btn-light btn-sm"  href="clinics/clinic_id={{ clinic.id }}">Dostępność Specjalistów</a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+{% endblock %}
